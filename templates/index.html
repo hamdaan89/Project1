@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Magic Square | Ramanujan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <header class="hero">
+            <div class="eyebrow">A LITTLE MATHEMATICAL MAGIC</div>
+            <h1>Birthday <span>Magic Square</span></h1>
+            <p>Enter your date of birth and discover your own 4 × 4 magic square.</p>
+        </header>
+
+        <section class="card">
+            <form id="birthdayForm">
+                <div class="form-grid">
+                    <label>
+                        <span>Day</span>
+                        <input type="number" id="day" min="1" max="31"
+                               placeholder="DD" required>
+                    </label>
+                    <label>
+                        <span>Month</span>
+                        <input type="number" id="month" min="1" max="12"
+                               placeholder="MM" required>
+                    </label>
+                    <label class="year-field">
+                        <span>Year</span>
+                        <input type="number" id="year" min="1000" max="9999"
+                               placeholder="YYYY" required>
+                    </label>
+                </div>
+                <button type="submit" id="generateBtn">Generate My Magic Square</button>
+                <p class="error" id="errorMessage" role="alert"></p>
+            </form>
+        </section>
+
+        <section class="result hidden" id="resultSection" aria-live="polite">
+            <div class="result-heading">
+                <div>
+                    <div class="eyebrow">YOUR BIRTHDAY PATTERN</div>
+                    <h2>Your Magic Square</h2>
+                </div>
+                <div class="date-badge" id="dateBadge"></div>
+            </div>
+
+            <div class="square-wrap">
+                <div class="magic-square" id="magicSquare"></div>
+            </div>
+
+            <div class="sum-box">
+                <span>Magic Sum</span>
+                <strong id="magicSum">0</strong>
+                <small>Every row, column and main diagonal adds up to this number.</small>
+            </div>
+            <p class="note">
+                This is a birthday-based magic square inspired by Ramanujan's
+                famous birthday square. It uses your date as its first row.
+            </p>
+        </section>
+
+        <footer>
+            Inspired by Srinivasa Ramanujan · Born 22 December 1887
+        </footer>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
